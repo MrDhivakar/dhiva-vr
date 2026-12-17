@@ -6,6 +6,6 @@ document.addEventListener('click', async e => {
   try {
     const {uri} = await Capacitor.nativePromise('Filesystem', 'writeFile',
       {path: 'sk-vision.jpg', data: src.split(',')[1], directory: 'CACHE'});
-    await Capacitor.nativePromise('Share', 'share', {title: 'SK Vision', files: [uri]});
+    await Capacitor.nativePromise('Share', 'share', {title: 'Dhiva VR', files: [uri]});
   } catch (err) { console.warn('share', err); }
 }, true);

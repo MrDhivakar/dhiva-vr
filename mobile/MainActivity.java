@@ -8,10 +8,27 @@ import com.getcapacitor.BridgeActivity;
 import com.getcapacitor.BridgeWebViewClient;
 
 public class MainActivity extends BridgeActivity {
+    private DhivaAR ar;
+
+    @Override
+    public void onPause() {
+        if (ar != null) ar.onPause();
+        super.onPause();
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        if (ar != null) ar.onResume();
+    }
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        ar = new DhivaAR(this, bridge.getWebView());
+        bridge.getWebView().addJavascriptInterface(ar, "DhivaARNative");
+        bridge.getWebView().reload();   // a JS interface only appears on the next page load
         bridge.setWebViewClient(new BridgeWebViewClient(bridge) {
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
